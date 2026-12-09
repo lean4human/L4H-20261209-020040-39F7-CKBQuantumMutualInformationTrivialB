@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The trace-one condition excludes states on empty spaces and the normalization excludes a trace-preserving map from a nonzero space to a zero output. Singular states are included. Zero eigenvalues have entropy contribution zero. An input with zero mutual information is a product state, and the local map preserves this product form.",
+      "clause": "finite-cptp-channel",
+      "conclusion": "The tensor-extended Kraus sum implements the local channel.",
+      "definitions": "The sum of conjugate-transpose products is the input identity and the Kraus formula gives complete positivity.",
+      "dependencies": "The target uses Mathlib's complex CStarMatrix order, trace, Hermitian spectrum, Real.negMulLog and Kronecker product. The site toolchain is Lean 4.35.0. The disproof uses the fixed TrureTuring diagonal entropy and partial trace results.",
+      "hypotheses": "Normalization is the hypothesis of the implication.",
+      "nonvacuity": "Replacement channels meet the scalar-algebra hypothesis. A four-dimensional normalized Kraus channel with scalar whole-input commutant preserves one bit in a valid state with auxiliary dimension two, so the target has a meaningful negative answer.",
+      "quantifiers": "All finite input and output dimensions and finite Kraus families are quantified.",
+      "scope_and_credit": "Chi-Fang (Anthony) Chen, Kohtaro Kato and Fernando G. S. L. Brandão explicitly posed this specialization in arXiv:2010.14682v1, p. 16, on 28 October 2020. The frozen registration cites v3, p. 17, of 13 May 2023. TrureTuring's fixed Conjecture III.1 refutation uses B of dimension one. The separate trace-norm conjecture changes both the hypothesis and the information functional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace-one condition excludes states on empty spaces and the normalization excludes a trace-preserving map from a nonzero space to a zero output. Singular states are included. Zero eigenvalues have entropy contribution zero. An input with zero mutual information is a product state, and the local map preserves this product form.",
+      "clause": "whole-input-correctable-algebra",
+      "conclusion": "The proposition covers all channels with the algebra in Eq. (22) equal to the scalars.",
+      "definitions": "The commutation set is already a complex unital algebra and is invariant under adjoints. Its complex algebra generation therefore preserves it. The bottom subalgebra is the scalar multiples of the identity.",
+      "dependencies": "The target uses Mathlib's complex CStarMatrix order, trace, Hermitian spectrum, Real.negMulLog and Kronecker product. The site toolchain is Lean 4.35.0. The disproof uses the fixed TrureTuring diagonal entropy and partial trace results.",
+      "hypotheses": "Scalar whole-input correctable algebra is the second hypothesis.",
+      "nonvacuity": "Replacement channels meet the scalar-algebra hypothesis. A four-dimensional normalized Kraus channel with scalar whole-input commutant preserves one bit in a valid state with auxiliary dimension two, so the target has a meaningful negative answer.",
+      "quantifiers": "Every ordered pair of Kraus indices enters the commutant.",
+      "scope_and_credit": "Chi-Fang (Anthony) Chen, Kohtaro Kato and Fernando G. S. L. Brandão explicitly posed this specialization in arXiv:2010.14682v1, p. 16, on 28 October 2020. The frozen registration cites v3, p. 17, of 13 May 2023. TrureTuring's fixed Conjecture III.1 refutation uses B of dimension one. The separate trace-norm conjecture changes both the hypothesis and the information functional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace-one condition excludes states on empty spaces and the normalization excludes a trace-preserving map from a nonzero space to a zero output. Singular states are included. Zero eigenvalues have entropy contribution zero. An input with zero mutual information is a product state, and the local map preserves this product form.",
+      "clause": "density-state",
+      "conclusion": "The mutual information comparison applies to all valid chosen states.",
+      "definitions": "The matrix C-star order gives positive semidefiniteness, and the trace equation imposes unit mass.",
+      "dependencies": "The target uses Mathlib's complex CStarMatrix order, trace, Hermitian spectrum, Real.negMulLog and Kronecker product. The site toolchain is Lean 4.35.0. The disproof uses the fixed TrureTuring diagonal entropy and partial trace results.",
+      "hypotheses": "The state includes rank-deficient density operators.",
+      "nonvacuity": "Replacement channels meet the scalar-algebra hypothesis. A four-dimensional normalized Kraus channel with scalar whole-input commutant preserves one bit in a valid state with auxiliary dimension two, so the target has a meaningful negative answer.",
+      "quantifiers": "The target quantifies every member of the density-state subtype.",
+      "scope_and_credit": "Chi-Fang (Anthony) Chen, Kohtaro Kato and Fernando G. S. L. Brandão explicitly posed this specialization in arXiv:2010.14682v1, p. 16, on 28 October 2020. The frozen registration cites v3, p. 17, of 13 May 2023. TrureTuring's fixed Conjecture III.1 refutation uses B of dimension one. The separate trace-norm conjecture changes both the hypothesis and the information functional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace-one condition excludes states on empty spaces and the normalization excludes a trace-preserving map from a nonzero space to a zero output. Singular states are included. Zero eigenvalues have entropy contribution zero. An input with zero mutual information is a product state, and the local map preserves this product form.",
+      "clause": "trivial-conditioning",
+      "conclusion": "The four-term conditional mutual information reduces to ordinary mutual information.",
+      "definitions": "The singleton B marginal has only the trace-one entry. The AB and BC marginals identify with A and C, respectively.",
+      "dependencies": "The target uses Mathlib's complex CStarMatrix order, trace, Hermitian spectrum, Real.negMulLog and Kronecker product. The site toolchain is Lean 4.35.0. The disproof uses the fixed TrureTuring diagonal entropy and partial trace results.",
+      "hypotheses": "There is one fixed trivial conditioning factor.",
+      "nonvacuity": "Replacement channels meet the scalar-algebra hypothesis. A four-dimensional normalized Kraus channel with scalar whole-input commutant preserves one bit in a valid state with auxiliary dimension two, so the target has a meaningful negative answer.",
+      "quantifiers": "The auxiliary A is arbitrary and the B index is a singleton throughout.",
+      "scope_and_credit": "Chi-Fang (Anthony) Chen, Kohtaro Kato and Fernando G. S. L. Brandão explicitly posed this specialization in arXiv:2010.14682v1, p. 16, on 28 October 2020. The frozen registration cites v3, p. 17, of 13 May 2023. TrureTuring's fixed Conjecture III.1 refutation uses B of dimension one. The separate trace-norm conjecture changes both the hypothesis and the information functional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace-one condition excludes states on empty spaces and the normalization excludes a trace-preserving map from a nonzero space to a zero output. Singular states are included. Zero eigenvalues have entropy contribution zero. An input with zero mutual information is a product state, and the local map preserves this product form.",
+      "clause": "entropy-by-spectrum",
+      "conclusion": "The natural-log convention gives the same contraction inequality as base two.",
+      "definitions": "The Hermitian eigenvalues give the finite spectral formula for von Neumann entropy.",
+      "dependencies": "The target uses Mathlib's complex CStarMatrix order, trace, Hermitian spectrum, Real.negMulLog and Kronecker product. The site toolchain is Lean 4.35.0. The disproof uses the fixed TrureTuring diagonal entropy and partial trace results.",
+      "hypotheses": "Channel outputs and reduced density operators are Hermitian, so the Hermitian branch is used.",
+      "nonvacuity": "Replacement channels meet the scalar-algebra hypothesis. A four-dimensional normalized Kraus channel with scalar whole-input commutant preserves one bit in a valid state with auxiliary dimension two, so the target has a meaningful negative answer.",
+      "quantifiers": "The sum includes all eigenvalues, with multiplicity.",
+      "scope_and_credit": "Chi-Fang (Anthony) Chen, Kohtaro Kato and Fernando G. S. L. Brandão explicitly posed this specialization in arXiv:2010.14682v1, p. 16, on 28 October 2020. The frozen registration cites v3, p. 17, of 13 May 2023. TrureTuring's fixed Conjecture III.1 refutation uses B of dimension one. The separate trace-norm conjecture changes both the hypothesis and the information functional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace-one condition excludes states on empty spaces and the normalization excludes a trace-preserving map from a nonzero space to a zero output. Singular states are included. Zero eigenvalues have entropy contribution zero. An input with zero mutual information is a product state, and the local map preserves this product form.",
+      "clause": "uniform-factor",
+      "conclusion": "The same η must work on every indicated auxiliary system and state.",
+      "definitions": "The inequality compares both mutual informations using the channel-dependent real scalar.",
+      "dependencies": "The target uses Mathlib's complex CStarMatrix order, trace, Hermitian spectrum, Real.negMulLog and Kronecker product. The site toolchain is Lean 4.35.0. The disproof uses the fixed TrureTuring diagonal entropy and partial trace results.",
+      "hypotheses": "The bound on η is strict as in Eq. (45).",
+      "nonvacuity": "Replacement channels meet the scalar-algebra hypothesis. A four-dimensional normalized Kraus channel with scalar whole-input commutant preserves one bit in a valid state with auxiliary dimension two, so the target has a meaningful negative answer.",
+      "quantifiers": "One η is chosen after fixing the channel and before quantifying over dim A and the state.",
+      "scope_and_credit": "Chi-Fang (Anthony) Chen, Kohtaro Kato and Fernando G. S. L. Brandão explicitly posed this specialization in arXiv:2010.14682v1, p. 16, on 28 October 2020. The frozen registration cites v3, p. 17, of 13 May 2023. TrureTuring's fixed Conjecture III.1 refutation uses B of dimension one. The separate trace-norm conjecture changes both the hypothesis and the information functional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace-one condition excludes states on empty spaces and the normalization excludes a trace-preserving map from a nonzero space to a zero output. Singular states are included. Zero eigenvalues have entropy contribution zero. An input with zero mutual information is a product state, and the local map preserves this product form.",
+      "clause": "mutual-information-inequality",
+      "conclusion": "The output on the left is bounded by η times the input information on the right.",
+      "definitions": "The local Kraus operator is the identity on the auxiliary tensored with K_i. The right side uses the unchanged input matrix.",
+      "dependencies": "The target uses Mathlib's complex CStarMatrix order, trace, Hermitian spectrum, Real.negMulLog and Kronecker product. The site toolchain is Lean 4.35.0. The disproof uses the fixed TrureTuring diagonal entropy and partial trace results.",
+      "hypotheses": "Both sides use the same entropy base and the same one-dimensional B.",
+      "nonvacuity": "Replacement channels meet the scalar-algebra hypothesis. A four-dimensional normalized Kraus channel with scalar whole-input commutant preserves one bit in a valid state with auxiliary dimension two, so the target has a meaningful negative answer.",
+      "quantifiers": "The comparison holds for each pair of auxiliary dimension and input state after choosing η.",
+      "scope_and_credit": "Chi-Fang (Anthony) Chen, Kohtaro Kato and Fernando G. S. L. Brandão explicitly posed this specialization in arXiv:2010.14682v1, p. 16, on 28 October 2020. The frozen registration cites v3, p. 17, of 13 May 2023. TrureTuring's fixed Conjecture III.1 refutation uses B of dimension one. The separate trace-norm conjecture changes both the hypothesis and the information functional.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "578b3daf909329dab36deb3cbeaf5044d2b485a8d84cdddfaa74b304ed9bb2d0",
+  "repository": "lean4human/L4H-20261209-020040-39F7-CKBQuantumMutualInformationTrivialB",
+  "reviewer_operation": "site-review-LeulDtPxaSiHqOL7u38ebV9lWxqAZhhUqNx1QwH_hmw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ArXiv:2010.14682v3, PDF p. 17, explicitly asks for the mutual information variant with B trivial. Equation (45) on p. 16 fixes the quantifier order. Equations (12)–(13) on p. 9 identify the specialization and Eq. (22) on p. 11 gives the channel hypothesis. The input C, output C′ and auxiliary A are arbitrary finite-dimensional complex Hilbert spaces. Orthonormal bases identify them with Fin-indexed complex matrices. Every finite-dimensional CPTP map has a finite Kraus representation. The auxiliary B has dimension one. The sum of Kraus products is the trace-preserving condition. The correctable algebra is the complex unital commutant of every K_i†K_j on the entire input, closed under adjoints since the products include both ordered pairs. The von Neumann entropy is the sum of −t log t of the density eigenvalues. The channel is completely positive and trace preserving, the whole-input correctable algebra is scalar, and the input state is positive semidefinite with trace one. A single real η < 1 chosen for the channel must bound the output mutual information by η times the input mutual information for every finite A and every state. The identity on A and the singleton B is tensored with each Kraus matrix. The marginal sums trace out the omitted factors. The entropy of the singleton B marginal is zero. The surviving terms are the three von Neumann entropies defining ordinary mutual information. Nats and the source's base-two convention differ by a common positive factor. The trace-one condition excludes states on empty spaces and the normalization excludes a trace-preserving map from a nonzero space to a zero output. Singular states are included. Zero eigenvalues have entropy contribution zero. An input with zero mutual information is a product state, and the local map preserves this product form. The target fixes B at dimension one and leaves every finite A and every input state quantified. The full Conjecture III.1 allows arbitrary B. The auxiliary dimension and coefficient-equality questions in Section II.B and the trace-norm Conjecture III.2 concern other propositions. Chi-Fang (Anthony) Chen, Kohtaro Kato and Fernando G. S. L. Brandão explicitly posed this specialization in arXiv:2010.14682v1, p. 16, on 28 October 2020. The frozen registration cites v3, p. 17, of 13 May 2023. TrureTuring's fixed Conjecture III.1 refutation uses B of dimension one. The separate trace-norm conjecture changes both the hypothesis and the information functional.",
+  "source_digest": "04c24a618d304f63e600821f0c50ae3a2a2de60461ce7e3049e439c8507d8c9d",
+  "target_id": "proposition"
+}
