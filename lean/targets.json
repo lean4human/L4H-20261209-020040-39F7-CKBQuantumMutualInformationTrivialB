@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-020040-39F7-CKBQuantumMutualInformationTrivialB",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal E:C\\to C'$ be a finite-dimensional quantum channel with trivial correctable algebra $\\mathcal A(\\mathcal E)=\\mathbb C I_C$. For a bipartite state $\\rho_{AC}$, write $\\sigma_{AC'}=(\\operatorname{id}_A\\otimes\\mathcal E)(\\rho_{AC})$ and $I(A:C)_\\rho=S(\\rho_A)+S(\\rho_C)-S(\\rho_{AC})$, where $S$ is the von Neumann entropy.\n\nDoes every such channel admit a real $\\eta<1$, depending only on $\\mathcal E$, such that for every finite-dimensional quantum system $A$ and every state $\\rho_{AC}$ one has\n$$\nI(A:C')_\\sigma \\le \\eta\\, I(A:C)_\\rho?\n$$",
+          "title": "Chen–Kato–Brandão’s uniform quantum mutual information contraction question with trivial B",
+          "value": "This asks whether a strict, state-independent contraction factor for a fixed quantum channel follows from scalar whole-input correctable algebra even in the absence of conditioning."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal E:C\\to C'$ 为有限维量子信道，且可纠正代数平凡，即 $\\mathcal A(\\mathcal E)=\\mathbb C I_C$。给定二部态 $\\rho_{AC}$，记 $\\sigma_{AC'}=(\\operatorname{id}_A\\otimes\\mathcal E)(\\rho_{AC})$，并令 $I(A:C)_\\rho=S(\\rho_A)+S(\\rho_C)-S(\\rho_{AC})$，其中 $S$ 为冯诺依曼熵。\n\n对每个这样的信道，是否存在仅依赖于 $\\mathcal E$ 的实数 $\\eta<1$，使任意有限维量子系统 $A$ 和任意态 $\\rho_{AC}$ 都满足\n$$\nI(A:C')_\\sigma \\le \\eta\\, I(A:C)_\\rho?\n$$",
+          "title": "Chen–Kato–Brandão 的一维条件系统下量子互信息统一收缩问题",
+          "value": "本题检验无条件系统时，整个输入空间上的可纠正代数为标量，是否足以令固定量子信道对所有输入态以统一因子严格收缩互信息。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chi-Fang (Anthony) Chen",
+          "Kohtaro Kato",
+          "Fernando G. S. L. Brandão"
+        ],
+        "locator": "Section III.C, PDF p. 17, discussion after Proposition III.4, “its simpler variant for the mutual information (setting B trivial)”; Conjecture III.1 and Eq. (45) on p. 16 give the channel and quantifiers. Section II.B, p. 9 identifies the specialization, and Sec. II.D, Eq. (22), p. 11 defines the correctable algebra.",
+        "path": "README.md",
+        "prior_credit": "Chen, Kato and Brandão explicitly propose the B-trivial variant. Their Proposition III.2 gives contraction for channels with a forgetful component. They cite Hirche, Rouzé and França (Ref. [45]) for a contraction-coefficient result with classical A. TrureTuring’s Conjecture III.1 counterexample uses a one-dimensional B and preserves positive mutual information for a scalar-correctable-algebra channel. It therefore answers this specialization in the negative.",
+        "revision": "c1eaa562d05a9ad98ac6365de02f50b1ce551129",
+        "sha256": "04c24a618d304f63e600821f0c50ae3a2a2de60461ce7e3049e439c8507d8c9d"
+      },
+      "state": "preparing",
+      "target_digest": "e79038e44cd3f77b752a5ee40696a5e51c9e6cc93ebb0a60c42b41f440a81f02"
+    }
+  }
 }
