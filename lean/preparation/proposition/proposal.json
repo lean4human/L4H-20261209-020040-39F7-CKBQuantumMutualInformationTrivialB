@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The channel is completely positive and trace preserving.",
+      "id": "finite-cptp-channel",
+      "lean_fragment": "(∑ i, (K i)ᴴ * K i) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the complex algebra of observables on the whole input space commuting with all",
+      "id": "whole-input-correctable-algebra",
+      "lean_fragment": "CKBMutualInformation.correctable K = ⊥",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive semidefinite with trace one and may be singular.",
+      "id": "density-state",
+      "lean_fragment": "0 ≤ ρ ∧ Matrix.trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conditioning system $B$ is one-dimensional.",
+      "id": "trivial-conditioning",
+      "lean_fragment": "Fin a × Fin 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $S$ is the von Neumann entropy.",
+      "id": "entropy-by-spectrum",
+      "lean_fragment": "∑ i, Real.negMulLog (h.eigenvalues i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "depending only on $\\mathcal E$, such that for every finite-dimensional quantum system $A$ and every state $\\rho_{AC}$",
+      "id": "uniform-factor",
+      "lean_fragment": "∃ η : ℝ, η < 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I(A:C')_\\sigma \\le \\eta\\, I(A:C)_\\rho",
+      "id": "mutual-information-inequality",
+      "lean_fragment": "CKBMutualInformation.mutualInfo a n' (∑ i, L i * M * (L i)ᴴ) ≤",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c1eaa562d05a9ad98ac6365de02f50b1ce551129",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target quantifies one channel-specific factor over all finite quantum auxiliaries and all states. A four-dimensional channel with scalar whole-input correctable algebra preserves positive mutual information for a bipartite state.",
+      "credit": "Chi-Fang (Anthony) Chen, Kohtaro Kato and Fernando G. S. L. Brandão explicitly posed this specialization in arXiv:2010.14682v1, p. 16, on 28 October 2020. The frozen registration cites v3, p. 17, of 13 May 2023. TrureTuring's fixed Conjecture III.1 refutation uses B of dimension one. The separate trace-norm conjecture changes both the hypothesis and the information functional.",
+      "motivation": "Section III.C singles out ordinary quantum mutual information as the one-dimensional-conditioning version of the proposed uniform data-processing bound.",
+      "statement": "Let $\\mathcal E:C\\to C'$ be a finite-dimensional quantum channel with trivial correctable algebra $\\mathcal A(\\mathcal E)=\\mathbb C I_C$. For a bipartite state $\\rho_{AC}$, write $\\sigma_{AC'}=(\\operatorname{id}_A\\otimes\\mathcal E)(\\rho_{AC})$ and $I(A:C)_\\rho=S(\\rho_A)+S(\\rho_C)-S(\\rho_{AC})$, where $S$ is the von Neumann entropy.\n\nDoes every such channel admit a real $\\eta<1$, depending only on $\\mathcal E$, such that for every finite-dimensional quantum system $A$ and every state $\\rho_{AC}$ one has\n$$\nI(A:C')_\\sigma \\le \\eta\\, I(A:C)_\\rho?\n$$",
+      "title": "Chen–Kato–Brandão’s uniform quantum mutual information contraction question with trivial B"
+    },
+    "zh": {
+      "contribution": "冻结命题要求每个信道的同一因子适用于任意有限维量子辅助系统及任意输入态。四维反例满足全输入可纠正代数为标量，并保持一比特互信息。",
+      "credit": "Chi-Fang (Anthony) Chen、Kohtaro Kato 与 Fernando G. S. L. Brandão 已在 2020 年 10 月 28 日的 arXiv:2010.14682v1 第 16 页明确提出这个特例。固定来源是 2023 年 v3 第 17 页。TrureTuring 对猜想 III.1 的固定否证取一维 B，给出该特例的反例。",
+      "motivation": "第 III.C 节以一维条件系统下的量子互信息为例，询问是否存在统一的数据处理收缩因子。",
+      "statement": "设 $\\mathcal E:C\\to C'$ 为有限维量子信道，且可纠正代数平凡，即 $\\mathcal A(\\mathcal E)=\\mathbb C I_C$。给定二部态 $\\rho_{AC}$，记 $\\sigma_{AC'}=(\\operatorname{id}_A\\otimes\\mathcal E)(\\rho_{AC})$，并令 $I(A:C)_\\rho=S(\\rho_A)+S(\\rho_C)-S(\\rho_{AC})$，其中 $S$ 为冯诺依曼熵。\n\n对每个这样的信道，是否存在仅依赖于 $\\mathcal E$ 的实数 $\\eta<1$，使任意有限维量子系统 $A$ 和任意态 $\\rho_{AC}$ 都满足\n$$\nI(A:C')_\\sigma \\le \\eta\\, I(A:C)_\\rho?\n$$",
+      "title": "Chen–Kato–Brandão 的一维条件系统下量子互信息统一收缩问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-020040-39F7-CKBQuantumMutualInformationTrivialB",
+  "review_scope": {
+    "boundary_cases": "The trace-one condition excludes states on empty spaces and the normalization excludes a trace-preserving map from a nonzero space to a zero output. Singular states are included. Zero eigenvalues have entropy contribution zero. An input with zero mutual information is a product state, and the local map preserves this product form.",
+    "correspondence": {
+      "conclusion": "A single real η < 1 chosen for the channel must bound the output mutual information by η times the input mutual information for every finite A and every state.",
+      "correspondence": "The identity on A and the singleton B is tensored with each Kraus matrix. The marginal sums trace out the omitted factors. The entropy of the singleton B marginal is zero. The surviving terms are the three von Neumann entropies defining ordinary mutual information. Nats and the source's base-two convention differ by a common positive factor.",
+      "definitions": "The sum of Kraus products is the trace-preserving condition. The correctable algebra is the complex unital commutant of every K_i†K_j on the entire input, closed under adjoints since the products include both ordered pairs. The von Neumann entropy is the sum of −t log t of the density eigenvalues.",
+      "hypotheses": "The channel is completely positive and trace preserving, the whole-input correctable algebra is scalar, and the input state is positive semidefinite with trace one.",
+      "reviewer": "site-review-LeulDtPxaSiHqOL7u38ebV9lWxqAZhhUqNx1QwH_hmw",
+      "scope": "The target fixes B at dimension one and leaves every finite A and every input state quantified. The full Conjecture III.1 allows arbitrary B. The auxiliary dimension and coefficient-equality questions in Section II.B and the trace-norm Conjecture III.2 concern other propositions.",
+      "source_statement": "ArXiv:2010.14682v3, PDF p. 17, explicitly asks for the mutual information variant with B trivial. Equation (45) on p. 16 fixes the quantifier order. Equations (12)–(13) on p. 9 identify the specialization and Eq. (22) on p. 11 gives the channel hypothesis."
+    },
+    "dependencies": "The target uses Mathlib's complex CStarMatrix order, trace, Hermitian spectrum, Real.negMulLog and Kronecker product. The site toolchain is Lean 4.35.0. The disproof uses the fixed TrureTuring diagonal entropy and partial trace results.",
+    "domains": "The input C, output C′ and auxiliary A are arbitrary finite-dimensional complex Hilbert spaces. Orthonormal bases identify them with Fin-indexed complex matrices. Every finite-dimensional CPTP map has a finite Kraus representation. The auxiliary B has dimension one.",
+    "nonvacuity": "Replacement channels meet the scalar-algebra hypothesis. A four-dimensional normalized Kraus channel with scalar whole-input commutant preserves one bit in a valid state with auxiliary dimension two, so the target has a meaningful negative answer.",
+    "preparer": "site-publication-c1eaa562d05a9ad98ac6365de02f50b1ce551129",
+    "reviewer": "site-review-LeulDtPxaSiHqOL7u38ebV9lWxqAZhhUqNx1QwH_hmw",
+    "source_sha256": "04c24a618d304f63e600821f0c50ae3a2a2de60461ce7e3049e439c8507d8c9d",
+    "target_digest": "e79038e44cd3f77b752a5ee40696a5e51c9e6cc93ebb0a60c42b41f440a81f02"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chi-Fang (Anthony) Chen",
+      "Kohtaro Kato",
+      "Fernando G. S. L. Brandão"
+    ],
+    "locator": "Section III.C, PDF p. 17, discussion after Proposition III.4, “its simpler variant for the mutual information (setting B trivial)”; Conjecture III.1 and Eq. (45) on p. 16 give the channel and quantifiers. Section II.B, p. 9 identifies the specialization, and Sec. II.D, Eq. (22), p. 11 defines the correctable algebra.",
+    "path": "README.md",
+    "prior_credit": "Chen, Kato and Brandão explicitly propose the B-trivial variant. Their Proposition III.2 gives contraction for channels with a forgetful component. They cite Hirche, Rouzé and França (Ref. [45]) for a contraction-coefficient result with classical A. TrureTuring’s Conjecture III.1 counterexample uses a one-dimensional B and preserves positive mutual information for a scalar-correctable-algebra channel. It therefore answers this specialization in the negative.",
+    "revision": "c1eaa562d05a9ad98ac6365de02f50b1ce551129",
+    "sha256": "04c24a618d304f63e600821f0c50ae3a2a2de60461ce7e3049e439c8507d8c9d"
+  },
+  "source_digest": "04c24a618d304f63e600821f0c50ae3a2a2de60461ce7e3049e439c8507d8c9d",
+  "sources": {
+    "README.md": {
+      "sha256": "04c24a618d304f63e600821f0c50ae3a2a2de60461ce7e3049e439c8507d8c9d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.CStarMatrix\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Log.NegMulLog\nimport Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.LinearAlgebra.Matrix.Kronecker\n\nopen Matrix\nopen scoped BigOperators ComplexOrder Kronecker MatrixOrder\n\n/-- Positive semidefinite trace-one matrices, including singular states. -/\ndef CKBMutualInformation.DensityState (n : Type*) [Fintype n] [DecidableEq n] :=\n  {ρ : CStarMatrix n n ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- The scalar-algebra test uses the full input-space Kraus commutant. -/\ndef CKBMutualInformation.correctable {ι a b : Type*} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (K : ι → Matrix b a ℂ) : Subalgebra ℂ (Matrix a a ℂ) :=\n  Algebra.adjoin ℂ {O | ∀ i j, Commute O ((K i)ᴴ * K j)}\n\nnoncomputable def CKBMutualInformation.entropy {n : Type*} [Fintype n] [DecidableEq n]\n    (M : Matrix n n ℂ) : ℝ := by\n  classical\n  exact if h : M.IsHermitian then ∑ i, Real.negMulLog (h.eigenvalues i) else 0\n\n/-- Mutual information in nats, encoded as the source's CMI with a one-dimensional B. -/\nnoncomputable def CKBMutualInformation.mutualInfo (a c : ℕ)\n    (M : Matrix ((Fin a × Fin 1) × Fin c) ((Fin a × Fin 1) × Fin c) ℂ) : ℝ :=\n  let ρAB : Matrix (Fin a × Fin 1) (Fin a × Fin 1) ℂ :=\n    fun i j => ∑ k : Fin c, M (i, k) (j, k)\n  let ρBC : Matrix (Fin 1 × Fin c) (Fin 1 × Fin c) ℂ :=\n    fun i j => ∑ k : Fin a, M ((k, i.1), i.2) ((k, j.1), j.2)\n  let ρB : Matrix (Fin 1) (Fin 1) ℂ :=\n    fun i j => ∑ k : Fin c, ρBC (i, k) (j, k)\n  entropy ρAB + entropy ρBC - entropy ρB - entropy M\n\n/-- The question following Proposition III.4, with a channel-dependent uniform factor. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n n' : ℕ) (ι : Type) [Fintype ι] (K : ι → Matrix (Fin n') (Fin n) ℂ),\n    (∑ i, (K i)ᴴ * K i) = 1 →\n    CKBMutualInformation.correctable K = ⊥ →\n    ∃ η : ℝ, η < 1 ∧\n      ∀ (a : ℕ) (ρ : CKBMutualInformation.DensityState ((Fin a × Fin 1) × Fin n)),\n        let L := fun i => (1 : Matrix (Fin a × Fin 1) (Fin a × Fin 1) ℂ) ⊗ₖ K i\n        let M := CStarMatrix.ofMatrix.symm ρ.val\n        CKBMutualInformation.mutualInfo a n' (∑ i, L i * M * (L i)ᴴ) ≤\n          η * CKBMutualInformation.mutualInfo a n M\n",
+    "state": "preparing",
+    "target_digest": "e79038e44cd3f77b752a5ee40696a5e51c9e6cc93ebb0a60c42b41f440a81f02"
+  },
+  "target_id": "proposition"
+}
